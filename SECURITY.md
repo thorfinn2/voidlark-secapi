@@ -4,7 +4,7 @@ Projet : Void Lark API. Contact public : Void Lark.
 
 ## Signaler une vulnérabilité
 
-Ouvrez un avis de sécurité privé GitHub sur ce dépôt (onglet « Security », « Report a vulnerability » ; le propriétaire doit avoir activé « Private vulnerability reporting », ce que GitHub ne propose que pour un dépôt public). À défaut, ou tant que le dépôt est privé, <https://voidlark.me/.well-known/security.txt> (contact par le profil GitHub, sans donnée sensible). Décrivez le scénario, la version et, si possible, une requête qui le reproduit sans viser un tiers.
+Ouvrez un avis de sécurité privé GitHub sur ce dépôt (onglet « Security », « Report a vulnerability »). À défaut, <https://voidlark.me/.well-known/security.txt> (contact par le profil GitHub, sans donnée sensible). Décrivez le scénario, la version et, si possible, une requête qui le reproduit sans viser un tiers.
 
 Ne publiez pas d'exploit fonctionnel dans une issue publique. Un accusé de réception est l'objectif sous quatre jours, une évaluation sous deux semaines. Ces délais sont un objectif de maintenance, pas un engagement contractuel.
 
