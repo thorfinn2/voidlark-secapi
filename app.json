@@ -1,0 +1,81 @@
+{
+  "name": "voidlark-api",
+  "description": "API d'outils réseau et de contrôles de sécurité — Void Lark",
+  "keywords": ["fastapi", "security", "dns", "tls", "void-lark"],
+  "website": "https://voidlark.me",
+  "stack": "heroku-24",
+  "success_url": "/health",
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-redis:mini"
+    }
+  ],
+  "env": {
+    "ENVIRONMENT": {
+      "value": "production"
+    },
+    "LOG_LEVEL": {
+      "value": "INFO"
+    },
+    "LOG_FORMAT": {
+      "value": "json"
+    },
+    "SERVICE_NAME": {
+      "value": "voidlark-api"
+    },
+    "TRUST_PROXY": {
+      "value": "true",
+      "description": "Heroku ajoute l'adresse réelle en fin de X-Forwarded-For."
+    },
+    "REDIS_SSL_CERT_REQS": {
+      "value": "none",
+      "description": "Key-Value Mini présente un certificat auto-signé. Le trafic reste chiffré en TLS."
+    },
+    "SENTRY_DSN": {
+      "description": "DSN d'une organisation Sentry hébergée dans l'UE (hôte *.ingest.de.sentry.io).",
+      "required": false
+    },
+    "SENTRY_TRACES_SAMPLE_RATE": {
+      "value": "0.1"
+    },
+    "MONGODB_URI": {
+      "description": "URI MongoDB Atlas du cluster M0.",
+      "required": false
+    },
+    "MONGODB_DB": {
+      "value": "voidlark"
+    },
+    "CLERK_ISSUER": {
+      "description": "URL https de l'instance Clerk. Le secret Clerk n'est pas utilisé.",
+      "required": false
+    },
+    "CLERK_JWKS_URL": {
+      "required": false
+    },
+    "CLERK_AUDIENCE": {
+      "required": false
+    },
+    "CLERK_AUTHORIZED_PARTIES": {
+      "description": "Valeurs azp acceptées, séparées par des virgules.",
+      "required": false
+    },
+    "CORS_ORIGINS": {
+      "value": "https://voidlark.me",
+      "required": false
+    },
+    "DNS_RESOLVERS": {
+      "value": "1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}

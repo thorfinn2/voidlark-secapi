@@ -1,0 +1,4 @@
+setup:
+  - project: voidlark-api
+    config: dev
+    path: .

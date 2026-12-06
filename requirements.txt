@@ -1,0 +1,10 @@
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+dnspython==2.9.2
+PyJWT[crypto]==2.15.1
+cryptography==50.0.2
+redis==8.2.0
+motor==3.7.1
+sentry-sdk==3.0.1
