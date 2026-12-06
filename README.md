@@ -9,6 +9,18 @@ API d'outils réseau **passifs** (VLSM, DNS, TLS, en-têtes HTTP), protégée co
 
 *A FastAPI toolbox for subnetting, DNS, TLS and HTTP security headers, with a strict SSRF guard. 100 tests, 83 % coverage. Redis, Clerk and MongoDB are optional in local development.*
 
+## À quoi ça sert
+
+C'est une boîte à outils réseau, utilisable depuis un navigateur ou un script. Elle calcule des plans d'adressage, interroge le DNS, lit un certificat TLS et note les en-têtes de sécurité d'un site. Elle ne scanne pas et n'exploite rien.
+
+Exemple : on lui donne le réseau `192.168.10.0/24` et les besoins (50 postes, 20 postes, une liaison de 2 adresses entre routeurs). Elle renvoie le plan de découpage VLSM. On peut aussi lui donner un site : elle indique si son certificat TLS expire bientôt, et quels en-têtes de sécurité manquent.
+
+```bash
+curl -s localhost:8000/v1/subnet/vlsm \
+  -H 'content-type: application/json' \
+  -d '{"network":"192.168.10.0/24","requirements":[{"name":"postes","hosts":50},{"name":"wifi","hosts":20},{"name":"lien_routeurs","hosts":2}]}'
+```
+
 Écrite pour pouvoir être servie sur `api.voidlark.me`. Aucun déploiement public n'est effectué depuis ce dépôt : la démonstration se fait en local.
 
 Auteur : **Void Lark**.
